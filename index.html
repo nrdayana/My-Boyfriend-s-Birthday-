@@ -33,9 +33,10 @@
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px 18px;
+      justify-content: space-between;
+      padding: 24px 18px 16px;
       overflow-x: hidden;
       position: relative;
     }
@@ -79,7 +80,7 @@
       z-index: 1;
       width: 100%;
       max-width: 460px;
-      min-height: 78dvh;
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -323,6 +324,58 @@
       gap: 12px;
       margin-top: 22px;
     }
+
+    /* Site Footer */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(242, 184, 198, 0.12);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: rgba(242, 184, 198, 0.72);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--rose-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-sep {
+      color: rgba(242, 184, 198, 0.28);
+      font-size: 0.7rem;
+    }
+
+    .footer-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: rgba(249, 238, 241, 0.62);
+      letter-spacing: 0.02em;
+    }
   </style>
 </head>
 <body>
@@ -418,6 +471,17 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-links">
+      <button class="footer-link-btn" type="button" onclick="goToPage(1)">Cover</button>
+      <span class="footer-sep">•</span>
+      <button class="footer-link-btn" type="button" onclick="goToPage(2)">Letter</button>
+      <span class="footer-sep">•</span>
+      <button class="footer-link-btn" type="button" onclick="goToPage(3)">Wishes</button>
+    </div>
+    <p class="footer-note">Made with ♡ for <span id="footerName">Firdaus Sufian</span></p>
+  </footer>
 
   <script>
     function goToPage(pageNumber) {
